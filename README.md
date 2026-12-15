@@ -10,8 +10,8 @@ On the RTX 5070, BF16 GEMMs took 1.4–1.5 times as long as neighboring shapes w
 
 In full-depth vLLM tests on the RTX PRO 4000, padding down-projection rows by 512 bytes increased estimated decode throughput by 9.0% for Qwen3-8B and 10.5% for Gemma-7B (geometric means over batch sizes 2, 4, 8, and 16). Gemma-7B's timed prompts lacked the beginning-of-sequence token and produced degenerate text in both layouts. The same padding increased Qwen3-4B's step time by 1.6–1.8%.
 
-## [Customized GPU Operations: From CUDA Kernels to a Fused PyTorch Operator](URP_Customized_GPU_Operations_Report.pdf)
+## [Custom GPU Operators: From CUDA Kernel Development to Operator Fusion in PyTorch](URP_Customized_GPU_Operations_Report.pdf)
 
 Undergraduate Research Program semester report, Fall 2025 (revised November 2026). Advisor: Prof. Liu Liu.
 
-CUDA kernels on an RTX 5070, a PyTorch C++/CUDA extension that fuses five kernels, and a fused matmul–gate epilogue following CATS that avoids writing a 4 MiB intermediate tensor. Code: [RPI-UGRA-GPU-customized-operation](https://github.com/FrodoLFX/RPI-UGRA-GPU-customized-operation).
+On an RTX 5070, fusing five eager PyTorch operations into one CUDA kernel left the latency of a standalone gate essentially unchanged. Applying the gate in the matrix multiplication epilogue eliminated a 4 MiB intermediate tensor and reduced mean latency by 3.8% in one benchmark run. Code: [RPI-UGRA-GPU-customized-operation](https://github.com/FrodoLFX/RPI-UGRA-GPU-customized-operation).
