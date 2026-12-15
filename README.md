@@ -2,11 +2,13 @@
 
 Fangxin (Felix) Liu, Rensselaer Polytechnic Institute
 
-## [Memory-Partition Resonance in LLM Decoding on GDDR GPUs: A Measured Address Map and a Minimal-Cost Fix](Memory_Partition_Resonance_Tech_Report.pdf)
+## [Memory-Partition Resonance in LLM Decoding on GDDR GPUs: An Inferred Partition Map and a Low-Cost Mitigation](Memory_Partition_Resonance_Tech_Report.pdf)
 
-Independent research project, Oct.–Nov. 2026. Technical report, version 0.2 (draft).
+Independent research project. Technical report, version 1.1 (December 2026).
 
-On an NVIDIA RTX 5070, BF16 linear layers whose weight rows lie a multiple of 24 KiB apart run 1.4–1.5× slower than the bandwidth floor during LLM decoding. Per-partition counters trace this to an undocumented address map that stripes each 16 KiB block over two of the three memory partitions. Padding each row by 512 bytes removes the slowdown and makes vLLM decoding steps 8–12% faster for reduced-depth Gemma-7B and Qwen3-8B at batch sizes 2–16. Across 21 GPUs, the effect appears on all 11 GDDR GPUs whose bus width has an odd factor and on none of the other 10.
+On the RTX 5070, BF16 GEMMs took 1.4–1.5 times as long as neighboring shapes when weight rows were spaced a multiple of 24 KiB apart. A partition map inferred from synthetic reads explains how concurrent requests can overload one of three memory partitions. Across 21 GPUs, strong resonance appeared on all 11 tested GDDR GPUs whose bus widths had a nontrivial odd factor and on none of the other 10.
+
+In full-depth vLLM tests on the RTX PRO 4000, padding down-projection rows by 512 bytes increased estimated decode throughput by 9.0% for Qwen3-8B and 10.5% for Gemma-7B (geometric means over batch sizes 2, 4, 8, and 16). Gemma-7B's timed prompts lacked the beginning-of-sequence token and produced degenerate text in both layouts. The same padding increased Qwen3-4B's step time by 1.6–1.8%.
 
 ## [Customized GPU Operations: From CUDA Kernels to a Fused PyTorch Operator](URP_Customized_GPU_Operations_Report.pdf)
 
